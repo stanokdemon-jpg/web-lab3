@@ -943,49 +943,161 @@ textarea.input {
 }
 
 
-/* ---------- 6. Адаптивність ---------- */
-@media (max-width: 720px) {
-    .site-header__title {
-        font-size: 1.7rem;
-    }
+/* ---------- 6. Адаптивність (media queries) ----------
+   Точки перелому (breakpoints):
+   1024px — планшети (landscape) та малі ноутбуки
+    768px — планшети (portrait) та великі смартфони
+    480px — смартфони
+   Базові стилі написані для десктопу, тому використовуємо max-width
+   (підхід Desktop-First). */
 
-    .section {
-        padding: 1rem;
+/* Планшети (landscape) та малі ноутбуки */
+@media (max-width: 1024px) {
+    .site-nav__link {
+        padding: 0.8rem 0.9rem;
     }
 
     .bio__portrait {
+        width: 190px;
+    }
+
+    .intro {
+        padding: 1rem;
+    }
+
+    .form-box {
+        padding: 1.25rem 1.5rem;
+    }
+}
+
+/* Планшети (portrait) та великі смартфони */
+@media (max-width: 768px) {
+    .bio__portrait {
         float: none;
+        width: min(60%, 240px);
         margin: 0 auto 1rem;
     }
 
+    .intro {
+        flex-direction: column;
+    }
+
     .intro__text,
-    .intro__stack,
-    .form__col,
-    .form__col--narrow,
-    .form__col--wide {
-        float: none;
+    .intro__stack {
+        flex-basis: auto;
         width: 100%;
-        padding: 0;
     }
 
-    .stack {
-        margin-top: 1rem;
+    .form--feedback {
+        grid-template-columns: 1fr;
     }
 
-    .tabs {
+    .works dl {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .works dd {
+        margin: 0 0 0.8rem 1rem;
+    }
+
+    .tabs__link {
+        padding: 0.8rem 0.4rem;
+        font-size: 0.95rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.45rem 0.55rem;
+        font-size: 0.92rem;
+    }
+}
+
+/* Смартфони */
+@media (max-width: 480px) {
+    body {
+        font-size: 0.95rem;
+    }
+
+    .site-header {
+        padding-top: 1rem;
+    }
+
+    .site-header__subtitle {
+        margin-bottom: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    /* Меню на смартфоні: три кнопки в ряд, два ряди */
+    .site-nav__item {
+        flex: 1 1 33.33%;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .site-nav__item + .site-nav__item {
+        border-left: 0;
+    }
+
+    .site-nav__link {
+        padding: 0.7rem 0.3rem;
+        font-size: 0.75rem;
+    }
+
+    .intro__img--left,
+    .intro__img--right {
+        width: 80px;
+        height: 80px;
+    }
+
+    .lab-bar {
         flex-direction: column;
     }
 
     .tabs__link {
-        border-right: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0.7rem 0.25rem;
+        font-size: 0.8rem;
     }
 
     .form-box {
         padding: 1rem;
     }
 
-    .site-footer__list span {
-        padding: 0 0.6rem;
+    .form__actions .btn {
+        flex: 1 1 100%;
+    }
+
+    .socials-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .site-footer__list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .site-footer__list span + span {
+        border-left: 0;
+    }
+
+    .to-top {
+        right: 1rem;
+        bottom: 1rem;
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Низькі екрани в landscape (телефон на боці):
+   липке меню не повинно займати пів екрана */
+@media (orientation: landscape) and (max-height: 500px) {
+    .tabs {
+        position: static;
+    }
+
+    .modal {
+        align-items: flex-start;
+        overflow-y: auto;
     }
 }

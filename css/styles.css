@@ -50,6 +50,13 @@ img {
     height: auto;
 }
 
+/* Елементи форм не повинні виходити за межі контейнера */
+input[type="file"],
+select,
+textarea {
+    max-width: 100%;
+}
+
 a {
     color: var(--blue);
 }
@@ -108,7 +115,7 @@ figcaption {
 .site-header__title {
     margin: 0;
     font-family: var(--font-head);
-    font-size: 2.4rem;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
@@ -184,12 +191,12 @@ figcaption {
 .container {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 1.5rem 1rem;
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(0.75rem, 3vw, 1rem);
 }
 
 .section {
     margin-bottom: 1.5rem;
-    padding: 1.5rem 2rem;
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(0.75rem, 4vw, 2rem);
     background: #fff;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -198,6 +205,7 @@ figcaption {
 
 .section__title {
     margin-top: 0;
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
     font-family: var(--font-head);
     text-align: center;
     text-transform: uppercase;
@@ -221,7 +229,7 @@ figcaption {
 
 .bio__portrait {
     float: right;
-    width: 230px;
+    width: clamp(150px, 25%, 230px);
     margin: 0 0 1rem 1.5rem;
 }
 
@@ -258,7 +266,7 @@ figcaption {
 .quote {
     margin: 1.5rem 0;
     padding: 1rem 1.5rem;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
     font-style: italic;
     background: #fffbe6;
     border-left: 5px solid var(--yellow);
@@ -426,6 +434,7 @@ figcaption {
 
 .intro__title {
     margin-top: 0;
+    font-size: clamp(1.5rem, 4.5vw, 2.2rem);
     font-family: var(--font-head);
     color: var(--blue-dark);
 }
@@ -790,6 +799,8 @@ textarea.input {
 .modal__dialog {
     position: relative;
     width: min(420px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
     margin: 0;
     background: linear-gradient(135deg, #dff2c9 0%, #b9dc9a 100%);
     animation: pop-in 0.3s ease-out;

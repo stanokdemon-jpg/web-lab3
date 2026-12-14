@@ -440,13 +440,13 @@ figcaption {
 
 .intro__text {
     display: flow-root;
-    flex: 1 1 340px;
+    flex: 3 1 340px;
     min-width: 0;
 }
 
 .intro__title {
     margin-top: 0;
-    font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+    font-size: clamp(1.4rem, 3.2vw, 1.9rem);
     font-family: var(--font-head);
     color: var(--blue-dark);
 }
@@ -478,7 +478,7 @@ figcaption {
 
 /* Праворуч: картинки накладаються — relative + absolute + z-index */
 .intro__stack {
-    flex: 1 1 280px;
+    flex: 2 1 280px;
     min-width: 0;
 }
 
@@ -1046,8 +1046,8 @@ textarea.input {
 
     .intro__img--left,
     .intro__img--right {
-        width: 80px;
-        height: 80px;
+        width: 56px;
+        height: 56px;
     }
 
     .lab-bar {

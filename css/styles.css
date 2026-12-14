@@ -307,12 +307,20 @@ figcaption {
 
 /* Списки */
 .people {
-    padding-left: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style-position: inside;
 }
 
 .people > li {
-    margin-bottom: 0.6rem;
+    padding: 1rem;
     font-weight: 600;
+    background: #f3f8fd;
+    border: 1px solid #c9dbee;
+    border-radius: var(--radius);
 }
 
 .people__sub {
@@ -378,14 +386,15 @@ figcaption {
 
 /* Фото */
 .photos {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    justify-items: center;
     gap: 1.5rem;
 }
 
 .photos__item {
     width: 300px;
+    max-width: 100%;
     margin: 0;
 }
 
@@ -419,7 +428,10 @@ figcaption {
 
 /* Блок «Загальна інформація»: два стовпці через float */
 .intro {
-    display: flow-root;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
     margin: 0 0 1rem;
     padding: 1rem 1.5rem;
     background: #fff;
@@ -427,9 +439,9 @@ figcaption {
 }
 
 .intro__text {
-    float: left;
-    width: 60%;
-    padding-right: 1.5rem;
+    display: flow-root;
+    flex: 1 1 340px;
+    min-width: 0;
 }
 
 .intro__title {
@@ -466,22 +478,23 @@ figcaption {
 
 /* Праворуч: картинки накладаються — relative + absolute + z-index */
 .intro__stack {
-    float: right;
-    width: 40%;
+    flex: 1 1 280px;
+    min-width: 0;
 }
 
 .stack {
     position: relative;
     width: 100%;
     max-width: 360px;
-    height: 360px;
+    aspect-ratio: 1;
     margin: 0 auto;
 }
 
 .stack__img {
     position: absolute;
-    width: 150px;
-    height: 150px;
+    width: 42%;
+    height: auto;
+    aspect-ratio: 1;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     border: 3px solid #fff;
@@ -489,20 +502,20 @@ figcaption {
 }
 
 .stack__img--1 {
-    top: 10px;
-    left: 10px;
+    top: 3%;
+    left: 3%;
     z-index: 1;
 }
 
 .stack__img--2 {
-    top: 100px;
-    left: 100px;
+    top: 28%;
+    left: 28%;
     z-index: 2;
 }
 
 .stack__img--3 {
-    top: 190px;
-    left: 190px;
+    top: 53%;
+    left: 53%;
     z-index: 3;
 }
 
@@ -600,26 +613,24 @@ figcaption {
 
 /* Два стовпці всередині форми — float */
 .form {
-    display: flow-root;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 0 2rem;
 }
 
 .form__col {
-    float: left;
-    width: 50%;
-    padding: 0 1rem;
+    min-width: 0;
 }
 
-.form__col--narrow {
-    width: 38%;
-}
-
-.form__col--wide {
-    width: 62%;
+/* Форма зворотного зв'язку: вужча колонка з полями і ширша з текстом */
+.form--feedback {
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
 }
 
 .form__actions {
-    clear: both;
+    grid-column: 1 / -1;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 1rem;
     padding-top: 1rem;
@@ -915,8 +926,15 @@ textarea.input {
     color: var(--blue-dark);
 }
 
+.works dl {
+    display: grid;
+    grid-template-columns: minmax(180px, max-content) 1fr;
+    gap: 0.4rem 1.5rem;
+    margin: 0;
+}
+
 .works dd {
-    margin: 0 0 1rem 1.5rem;
+    margin: 0 0 0.6rem;
 }
 
 .back-link {

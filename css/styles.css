@@ -50,6 +50,13 @@ img {
     height: auto;
 }
 
+/* Елементи форм не повинні виходити за межі контейнера */
+input[type="file"],
+select,
+textarea {
+    max-width: 100%;
+}
+
 a {
     color: var(--blue);
 }
@@ -108,7 +115,7 @@ figcaption {
 .site-header__title {
     margin: 0;
     font-family: var(--font-head);
-    font-size: 2.4rem;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
@@ -184,12 +191,12 @@ figcaption {
 .container {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 1.5rem 1rem;
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(0.75rem, 3vw, 1rem);
 }
 
 .section {
     margin-bottom: 1.5rem;
-    padding: 1.5rem 2rem;
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(0.75rem, 4vw, 2rem);
     background: #fff;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -198,6 +205,7 @@ figcaption {
 
 .section__title {
     margin-top: 0;
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
     font-family: var(--font-head);
     text-align: center;
     text-transform: uppercase;
@@ -221,7 +229,7 @@ figcaption {
 
 .bio__portrait {
     float: right;
-    width: 230px;
+    width: clamp(150px, 25%, 230px);
     margin: 0 0 1rem 1.5rem;
 }
 
@@ -258,7 +266,7 @@ figcaption {
 .quote {
     margin: 1.5rem 0;
     padding: 1rem 1.5rem;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
     font-style: italic;
     background: #fffbe6;
     border-left: 5px solid var(--yellow);
@@ -299,12 +307,20 @@ figcaption {
 
 /* Списки */
 .people {
-    padding-left: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style-position: inside;
 }
 
 .people > li {
-    margin-bottom: 0.6rem;
+    padding: 1rem;
     font-weight: 600;
+    background: #f3f8fd;
+    border: 1px solid #c9dbee;
+    border-radius: var(--radius);
 }
 
 .people__sub {
@@ -370,14 +386,15 @@ figcaption {
 
 /* Фото */
 .photos {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    justify-items: center;
     gap: 1.5rem;
 }
 
 .photos__item {
     width: 300px;
+    max-width: 100%;
     margin: 0;
 }
 
@@ -411,7 +428,10 @@ figcaption {
 
 /* Блок «Загальна інформація»: два стовпці через float */
 .intro {
-    display: flow-root;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
     margin: 0 0 1rem;
     padding: 1rem 1.5rem;
     background: #fff;
@@ -419,13 +439,14 @@ figcaption {
 }
 
 .intro__text {
-    float: left;
-    width: 60%;
-    padding-right: 1.5rem;
+    display: flow-root;
+    flex: 3 1 340px;
+    min-width: 0;
 }
 
 .intro__title {
     margin-top: 0;
+    font-size: clamp(1.4rem, 3.2vw, 1.9rem);
     font-family: var(--font-head);
     color: var(--blue-dark);
 }
@@ -457,22 +478,23 @@ figcaption {
 
 /* Праворуч: картинки накладаються — relative + absolute + z-index */
 .intro__stack {
-    float: right;
-    width: 40%;
+    flex: 2 1 280px;
+    min-width: 0;
 }
 
 .stack {
     position: relative;
     width: 100%;
     max-width: 360px;
-    height: 360px;
+    aspect-ratio: 1;
     margin: 0 auto;
 }
 
 .stack__img {
     position: absolute;
-    width: 150px;
-    height: 150px;
+    width: 42%;
+    height: auto;
+    aspect-ratio: 1;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     border: 3px solid #fff;
@@ -480,20 +502,20 @@ figcaption {
 }
 
 .stack__img--1 {
-    top: 10px;
-    left: 10px;
+    top: 3%;
+    left: 3%;
     z-index: 1;
 }
 
 .stack__img--2 {
-    top: 100px;
-    left: 100px;
+    top: 28%;
+    left: 28%;
     z-index: 2;
 }
 
 .stack__img--3 {
-    top: 190px;
-    left: 190px;
+    top: 53%;
+    left: 53%;
     z-index: 3;
 }
 
@@ -591,26 +613,24 @@ figcaption {
 
 /* Два стовпці всередині форми — float */
 .form {
-    display: flow-root;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 0 2rem;
 }
 
 .form__col {
-    float: left;
-    width: 50%;
-    padding: 0 1rem;
+    min-width: 0;
 }
 
-.form__col--narrow {
-    width: 38%;
-}
-
-.form__col--wide {
-    width: 62%;
+/* Форма зворотного зв'язку: вужча колонка з полями і ширша з текстом */
+.form--feedback {
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
 }
 
 .form__actions {
-    clear: both;
+    grid-column: 1 / -1;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 1rem;
     padding-top: 1rem;
@@ -790,6 +810,8 @@ textarea.input {
 .modal__dialog {
     position: relative;
     width: min(420px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
     margin: 0;
     background: linear-gradient(135deg, #dff2c9 0%, #b9dc9a 100%);
     animation: pop-in 0.3s ease-out;
@@ -904,8 +926,15 @@ textarea.input {
     color: var(--blue-dark);
 }
 
+.works dl {
+    display: grid;
+    grid-template-columns: minmax(180px, max-content) 1fr;
+    gap: 0.4rem 1.5rem;
+    margin: 0;
+}
+
 .works dd {
-    margin: 0 0 1rem 1.5rem;
+    margin: 0 0 0.6rem;
 }
 
 .back-link {
@@ -914,49 +943,161 @@ textarea.input {
 }
 
 
-/* ---------- 6. Адаптивність ---------- */
-@media (max-width: 720px) {
-    .site-header__title {
-        font-size: 1.7rem;
-    }
+/* ---------- 6. Адаптивність (media queries) ----------
+   Точки перелому (breakpoints):
+   1024px — планшети (landscape) та малі ноутбуки
+    768px — планшети (portrait) та великі смартфони
+    480px — смартфони
+   Базові стилі написані для десктопу, тому використовуємо max-width
+   (підхід Desktop-First). */
 
-    .section {
-        padding: 1rem;
+/* Планшети (landscape) та малі ноутбуки */
+@media (max-width: 1024px) {
+    .site-nav__link {
+        padding: 0.8rem 0.9rem;
     }
 
     .bio__portrait {
+        width: 190px;
+    }
+
+    .intro {
+        padding: 1rem;
+    }
+
+    .form-box {
+        padding: 1.25rem 1.5rem;
+    }
+}
+
+/* Планшети (portrait) та великі смартфони */
+@media (max-width: 768px) {
+    .bio__portrait {
         float: none;
+        width: min(60%, 240px);
         margin: 0 auto 1rem;
     }
 
+    .intro {
+        flex-direction: column;
+    }
+
     .intro__text,
-    .intro__stack,
-    .form__col,
-    .form__col--narrow,
-    .form__col--wide {
-        float: none;
+    .intro__stack {
+        flex-basis: auto;
         width: 100%;
-        padding: 0;
     }
 
-    .stack {
-        margin-top: 1rem;
+    .form--feedback {
+        grid-template-columns: 1fr;
     }
 
-    .tabs {
+    .works dl {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .works dd {
+        margin: 0 0 0.8rem 1rem;
+    }
+
+    .tabs__link {
+        padding: 0.8rem 0.4rem;
+        font-size: 0.95rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.45rem 0.55rem;
+        font-size: 0.92rem;
+    }
+}
+
+/* Смартфони */
+@media (max-width: 480px) {
+    body {
+        font-size: 0.95rem;
+    }
+
+    .site-header {
+        padding-top: 1rem;
+    }
+
+    .site-header__subtitle {
+        margin-bottom: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    /* Меню на смартфоні: три кнопки в ряд, два ряди */
+    .site-nav__item {
+        flex: 1 1 33.33%;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .site-nav__item + .site-nav__item {
+        border-left: 0;
+    }
+
+    .site-nav__link {
+        padding: 0.7rem 0.3rem;
+        font-size: 0.75rem;
+    }
+
+    .intro__img--left,
+    .intro__img--right {
+        width: 56px;
+        height: 56px;
+    }
+
+    .lab-bar {
         flex-direction: column;
     }
 
     .tabs__link {
-        border-right: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0.7rem 0.25rem;
+        font-size: 0.8rem;
     }
 
     .form-box {
         padding: 1rem;
     }
 
-    .site-footer__list span {
-        padding: 0 0.6rem;
+    .form__actions .btn {
+        flex: 1 1 100%;
+    }
+
+    .socials-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .site-footer__list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .site-footer__list span + span {
+        border-left: 0;
+    }
+
+    .to-top {
+        right: 1rem;
+        bottom: 1rem;
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Низькі екрани в landscape (телефон на боці):
+   липке меню не повинно займати пів екрана */
+@media (orientation: landscape) and (max-height: 500px) {
+    .tabs {
+        position: static;
+    }
+
+    .modal {
+        align-items: flex-start;
+        overflow-y: auto;
     }
 }
